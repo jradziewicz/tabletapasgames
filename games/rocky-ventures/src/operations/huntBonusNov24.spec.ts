@@ -42,8 +42,20 @@ function mines(state: HydratedRockyVenturesGameState): Record<number, string> {
 }
 
 describe('Bonus Invest', () => {
-    it('pays only the slot price, and a normal Invest still pays the base cost too', () => {
+    it("pays only the card's base cost in new games, and can't buy a Feast", () => {
         const state = startedState()
+        state.market.slots = ['d01', 'era1', 'd11', 'd21', 'd26']
+        state.bonusInvest = true
+        expect([0, 1, 2, 3, 4].map((slot) => investCost(state, slot))).toEqual([6, undefined, 8, 9, 10])
+        const player = state.getPlayerState(currentPlayerId(state))
+        player.money = 50
+        expect(HydratedInvest.reasonInvestInvalid(state, player.playerId, 1)).toBe('A Bonus Invest cannot buy a Feast')
+        expect(HydratedInvest.reasonInvestInvalid(state, player.playerId, 4)).toBeUndefined()
+    })
+
+    it('pays only the slot price in games from Nov 24, and a normal Invest still pays the base cost too', () => {
+        const state = startedState()
+        delete state.bonusInvestBaseCost
         expect([0, 1, 2, 3, 4].map((slot) => investCost(state, slot))).toEqual([7, 8, 9, 11, 14])
         state.bonusInvest = true
         expect([0, 1, 2, 3, 4].map((slot) => investCost(state, slot))).toEqual([1, 2, 3, 5, 8])
@@ -57,6 +69,7 @@ describe('Bonus Invest', () => {
 
     it('keeps the full cost in older games', () => {
         const state = startedState()
+        delete state.bonusInvestBaseCost
         delete state.bonusInvestSlotCost
         state.bonusInvest = true
         expect(investCost(state, 2)).toBe(9)
@@ -86,8 +99,9 @@ describe('Gain Mine', () => {
 })
 
 describe('Feast prices', () => {
-    it('are 2x, 3x and 4x the slot price in new games, even with a Bonus Invest', () => {
+    it('are 2x, 3x and 4x the slot price in new games, even with a Bonus Invest from Nov 26', () => {
         const state = startedState()
+        delete state.bonusInvestBaseCost
         expect(state.feastSlotMultiples).toBe(true)
         state.market.slots = ['d01', 'era1', 'era2', 'era3', 'd02']
         expect([1, 2, 3].map((slot) => investCost(state, slot))).toEqual([4, 9, 20])
@@ -98,6 +112,7 @@ describe('Feast prices', () => {
 
     it('add $2, $6 and $10 to the Feasts in games from Nov 24', () => {
         const state = startedState()
+        delete state.bonusInvestBaseCost
         delete state.feastSlotMultiples
         state.finalFeastBaseCost = 10
         state.earlyFeastBaseCosts = true

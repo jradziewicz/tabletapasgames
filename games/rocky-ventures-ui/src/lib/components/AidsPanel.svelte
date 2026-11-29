@@ -28,6 +28,7 @@
         if (!state.bonusTokenCash) lines.push("The gold bonus gives $3, and other bonuses can't be taken as $3.")
         else if (!state.gainMineBonus) lines.push('The mine bonus only claims a level 2 gold mine.')
         if (!state.bonusInvestSlotCost) lines.push("Bonus Invest pays the card's full cost.")
+        else if (!state.bonusInvestBaseCost) lines.push('Bonus Invest pays only the slot price.')
         return lines
     })
 

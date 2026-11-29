@@ -96,6 +96,7 @@ export class RockyVenturesGameInitializer
             trackAndHuntCards: true,
             huntStarterCard: true,
             bonusInvestSlotCost: true,
+            bonusInvestBaseCost: true,
             gainMineBonus: true,
             weaponFiveAppliesThree: true,
             feastSlotMultiples: true,

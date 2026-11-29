@@ -112,6 +112,7 @@ export const RockyVenturesGameState = Type.Evaluate(
             huntStarterCard: Type.Optional(Type.Boolean()),
             huntStarterCardPlaced: Type.Optional(Type.Boolean()),
             bonusInvestSlotCost: Type.Optional(Type.Boolean()),
+            bonusInvestBaseCost: Type.Optional(Type.Boolean()),
             gainMineBonus: Type.Optional(Type.Boolean()),
             weaponFiveAppliesThree: Type.Optional(Type.Boolean()),
             finalFeastBaseCost: Type.Optional(Type.Number()),
@@ -198,6 +199,8 @@ export class HydratedRockyVenturesGameState
     // slot's price, the mine bonus gains any mine the player could claim normally, and the final
     // Feast has a base cost on top of its slot price.
     declare bonusInvestSlotCost?: boolean
+    // A Bonus Invest pays only the card's base cost (not the slot price) and can't buy a Feast.
+    declare bonusInvestBaseCost?: boolean
     declare gainMineBonus?: boolean
     // A weapon level 5 hunt applies up to 3 tokens instead of 2.
     declare weaponFiveAppliesThree?: boolean

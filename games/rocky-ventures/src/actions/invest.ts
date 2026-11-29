@@ -93,6 +93,10 @@ export class HydratedInvest extends HydratableAction<typeof Invest> implements I
         if (!state.bonusInvest && !remainingActionKinds(state).includes(CardActionKind.Invest)) {
             return 'Invest is not available on this card'
         }
+        const cardId = state.market.slots[slotIndex]
+        if (state.bonusInvest && state.bonusInvestBaseCost && cardId !== undefined && getCard(cardId).kind === CardKind.EndOfEra) {
+            return 'A Bonus Invest cannot buy a Feast'
+        }
         const cost = investCost(state, slotIndex)
         if (cost === undefined) {
             return 'There is no card to buy in that market slot'

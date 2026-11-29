@@ -24,6 +24,11 @@ export function investCost(
     if (!card || cost === undefined) {
         return undefined
     }
+    // A Bonus Invest pays only the card's base cost, ignoring the market slot, and can't buy a Feast
+    // (Justin, 2026-11-29; new games).
+    if (state.bonusInvest && state.bonusInvestBaseCost) {
+        return card.kind === CardKind.Development ? card.baseCost : undefined
+    }
     // A Feast costs its full multiple, even with a Bonus Invest (Justin, 2026-11-26).
     const multiple = state.feastSlotMultiples ? FeastSlotMultiples[card.id] : undefined
     if (multiple !== undefined) {
