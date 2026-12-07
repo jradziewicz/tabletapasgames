@@ -33,14 +33,14 @@
     {
       "gameId": "rockyventures",
       "packageId": "rocky-ventures",
-      "logicVersion": "0.0.59",
+      "logicVersion": "0.0.60",
       "uiVersion": "0.0.178",
       "priorLogicVersions": [
+        "0.0.59",
         "0.0.58",
         "0.0.57",
         "0.0.56",
-        "0.0.55",
-        "0.0.54"
+        "0.0.55"
       ],
       "priorUiVersions": [
         "0.0.177",

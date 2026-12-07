@@ -65,6 +65,8 @@ function migrateToCardListNov24(state: HydratedRockyVenturesGameState) {
     state.earlyFeastBaseCosts = true
     // ...and then Feasts at 2x, 3x and 4x the slot price (Justin, 2026-11-27).
     state.feastSlotMultiples = true
+    // ...and a Bonus Invest that pays the base cost and can't buy a Feast (Justin, 2026-12-07).
+    state.bonusInvestBaseCost = true
     if (!state.huntStarterCard) {
         state.huntStarterCard = true
         for (const player of state.players) {
