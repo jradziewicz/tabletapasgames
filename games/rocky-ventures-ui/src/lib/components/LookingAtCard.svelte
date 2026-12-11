@@ -34,7 +34,7 @@
     import { shareImageUrl } from '$lib/utils/shareImages.js'
     import { companyLogoUrl } from '$lib/utils/companyLogos.js'
     import { deliveryVictoryPoints } from '$lib/utils/deliveryPoints.js'
-    import boardArt from '$lib/images/board.jpg'
+    import { boardImageUrl } from '$lib/utils/boardImage.js'
     import { CompanyColors } from '$lib/utils/companyDisplay.svelte.js'
     import { mineTokenImageUrl } from '$lib/utils/tokenImages.js'
     import { MarketSlotBoxes } from '$lib/utils/marketLayout.js'
@@ -751,7 +751,7 @@
                     {/if}
                     {#if entry.zoom}
                         <svg viewBox="{entry.zoom.x} {entry.zoom.y} {entry.zoom.width} {entry.zoom.height}" class="block aspect-[4/3] w-full mx-auto rounded-lg border border-[#8a6d3b] bg-black" xmlns="http://www.w3.org/2000/svg">
-                            <image href={boardArt} x="0" y="0" width={BoardArtSize.width} height={BoardArtSize.height} />
+                            <image href={boardImageUrl(gameSession.gameState)} x="0" y="0" width={BoardArtSize.width} height={BoardArtSize.height} />
                             <use href="#rv-board-svg" />
                             <defs><filter id={`rv-viewer-glow-${index}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter></defs>
                             {#if entry.routeIds}

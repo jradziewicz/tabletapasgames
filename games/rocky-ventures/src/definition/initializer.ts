@@ -89,6 +89,7 @@ export class RockyVenturesGameInitializer
             weaponBag: { ...StartingWeaponBag },
             dragon: { trackerTokens: [], summoned: false, hits: 0, killed: false },
             agreementStacks: this.initializeAgreementStacks(),
+            secondMap: true,
             eraThreeEndsGame: true,
             cardStacking: true,
             actionsInOrder: true,

@@ -1,7 +1,7 @@
 import { Prng } from '@tabletop/common'
 import {
     BoardBoxesById,
-    BoardEdges,
+    boardEdgesFor,
     BoardNodesById,
     DeliveryCityId,
     MineNodeIds
@@ -237,13 +237,14 @@ export function bestRoute(
     const first: Step = { node: fromNodeId, mask: regionBit(startNode.region), cost: 0, boxIds: [] }
     best.set(key(first.node, first.mask), first)
     const frontier: Step[] = [first]
+    const edges = boardEdgesFor(state)
     while (frontier.length > 0) {
         frontier.sort((a, b) => a.cost - b.cost)
         const step = frontier.shift()!
         if (best.get(key(step.node, step.mask)) !== step) {
             continue
         }
-        for (const edge of BoardEdges) {
+        for (const edge of edges) {
             const other =
                 edge.from === step.node ? edge.to : edge.to === step.node ? edge.from : undefined
             if (other === undefined) {
@@ -304,9 +305,9 @@ export function bestRoute(
     return chosen
 }
 
-export function routeNeighbors(nodeId: string): string[] {
+export function routeNeighbors(state: HydratedRockyVenturesGameState, nodeId: string): string[] {
     const neighbors: string[] = []
-    for (const edge of BoardEdges) {
+    for (const edge of boardEdgesFor(state)) {
         const other = edge.from === nodeId ? edge.to : edge.to === nodeId ? edge.from : undefined
         if (other !== undefined && !neighbors.includes(other)) {
             neighbors.push(other)
@@ -342,7 +343,7 @@ export function evaluateRoute(
         if (next === undefined) {
             continue
         }
-        const edges = BoardEdges.filter(
+        const edges = boardEdgesFor(state).filter(
             (edge) => (edge.from === nodeId && edge.to === next) || (edge.to === nodeId && edge.from === next)
         )
         if (edges.length === 0) {

@@ -1064,7 +1064,7 @@ export class RockyVenturesGameSession extends GameSession<
         if (!route || last === undefined) {
             return []
         }
-        return routeNeighbors(last).filter((nodeId) => !route.includes(nodeId))
+        return routeNeighbors(this.gameState, last).filter((nodeId) => !route.includes(nodeId))
     }
 
     startModifyRoute() {

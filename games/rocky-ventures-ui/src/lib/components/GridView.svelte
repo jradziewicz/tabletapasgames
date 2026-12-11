@@ -2,7 +2,7 @@
     import { BoardArtSize } from '@tabletop/rocky-ventures'
     import { getGameSession } from '$lib/model/sessionContext.svelte.js'
     import { GridRegion, gridCellPosition } from '$lib/utils/trackLayout.js'
-    import boardArt from '$lib/images/board.jpg'
+    import { boardImageUrl } from '$lib/utils/boardImage.js'
 
     // The weapon / tool grid cut out of the board art, with each player's disc on it.
     let { class: className = '' }: { class?: string } = $props()
@@ -30,7 +30,7 @@
 </script>
 
 <svg viewBox="{view.x} {view.y} {view.width} {view.height}" class="select-none {className}" xmlns="http://www.w3.org/2000/svg">
-    <image href={boardArt} x="0" y="0" width={BoardArtSize.width} height={BoardArtSize.height} />
+    <image href={boardImageUrl(gameSession.gameState)} x="0" y="0" width={BoardArtSize.width} height={BoardArtSize.height} />
     {#each players as player (player.playerId)}
         {@const cell = gridCellPosition(player.weaponLevel, player.toolLevel)}
         {@const shift = offset(player.playerId, player.weaponLevel, player.toolLevel)}

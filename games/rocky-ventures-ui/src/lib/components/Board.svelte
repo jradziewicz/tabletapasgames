@@ -61,7 +61,7 @@
         ScourgeFanGap,
         ScourgeStackStep
     } from '$lib/utils/scourgeBoxLayout.js'
-    import boardArt from '$lib/images/board.jpg'
+    import { boardImageUrl } from '$lib/utils/boardImage.js'
     import { DragonTileImageUrl } from '$lib/utils/dragonImages.js'
     import { RegionMapBounds, RegionRuns, regionAt, regionLabelPoint } from '$lib/utils/regionMap.js'
 
@@ -359,7 +359,7 @@
             <feGaussianBlur stdDeviation="3" />
         </filter>
     </defs>
-    <image href={boardArt} x="0" y="0" width={BoardArtSize.width} height={BoardArtSize.height} />
+    <image href={boardImageUrl(gameSession.gameState)} x="0" y="0" width={BoardArtSize.width} height={BoardArtSize.height} />
     <!-- The art prints $1 on the Strathfillan to Dornoch-Dur link; it costs $7 (Justin, 2026-11-17). -->
     <g transform="translate(495.5 703.1)" pointer-events="none">
         <rect x="-13.5" y="-13.5" width="27" height="27" rx="2" transform="rotate(32)" fill="#ecc96a" stroke="#1d2433" stroke-width="2.6" />

@@ -104,6 +104,7 @@ export const RockyVenturesGameState = Type.Evaluate(
             weaponBag: Type.Record(Type.String(), Type.Number()),
             dragon: DragonState,
             agreementStacks: Type.Record(Type.String(), Type.Array(Type.Enum(AgreementLetter))),
+            secondMap: Type.Optional(Type.Boolean()),
             eraThreeEndsGame: Type.Optional(Type.Boolean()),
             cardStacking: Type.Optional(Type.Boolean()),
             actionsInOrder: Type.Optional(Type.Boolean()),
@@ -180,6 +181,8 @@ export class HydratedRockyVenturesGameState
     declare weaponBag: Record<string, number>
     declare dragon: DragonState
     declare agreementStacks: Record<string, AgreementLetter[]>
+    // Games set up from 2026-12-11 use the map with the changed Croick and East Kilbride links.
+    declare secondMap?: boolean
     // Games set up from 2026-11-04 end when End of Era III is taken, not on two of the old triggers.
     declare eraThreeEndsGame?: boolean
     // Games set up from 2026-11-05 can stack a bought card on a tableau card for 3 gems.

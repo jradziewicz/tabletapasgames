@@ -184,7 +184,8 @@ const edge = (from: string, to: string, ...specs: BoxSpec[]): BoardEdge => {
     }
 }
 
-export const BoardEdges: BoardEdge[] = [
+// Links on every version of the map.
+const SharedEdges: BoardEdge[] = [
     edge('monquhitter', 'drumelzier', 5),
     edge('monquhitter', 'lyckheim', 2),
     edge('lyckheim', 'hoyGraemsay', 2),
@@ -248,7 +249,6 @@ export const BoardEdges: BoardEdge[] = [
     edge('urquhart', 'glenisla', 3),
     edge('urquhart', 'lochwinnoch', 2),
     edge('lochwinnoch', 'rathven', 3),
-    edge('rathven', 'eastKilbride', 3),
     edge('rathven', 'lintrathen', 2),
     edge('rothesay', 'lochranza', 3),
     edge('rothesay', 'lintrathen', 3),
@@ -267,11 +267,28 @@ export const BoardEdges: BoardEdge[] = [
     edge('polwarth', 'halkirk', 4),
     edge('halkirk', 'enzie', 2),
     edge('kirkoswald', 'drymen', 6),
-    edge('drymen', 'croick', 2),
     edge('croick', 'enzie', 2),
     edge('drymen', 'minnigaff', 2),
     edge('carnwath', 'minnigaff', 3)
 ]
+
+// Links on the map until 2026-12-11. Games set up before then keep them.
+const FirstMapEdges: BoardEdge[] = [edge('rathven', 'eastKilbride', 3), edge('drymen', 'croick', 2)]
+
+// Justin, 2026-12-11: East Kilbride links to Lochwinnoch instead of Rathven, and Croick to Minnigaff
+// instead of Drymen.
+const SecondMapEdges: BoardEdge[] = [edge('lochwinnoch', 'eastKilbride', 3), edge('croick', 'minnigaff', 2)]
+
+const FirstMap: BoardEdge[] = [...SharedEdges, ...FirstMapEdges]
+const SecondMap: BoardEdge[] = [...SharedEdges, ...SecondMapEdges]
+
+// The links in play in a game.
+export function boardEdgesFor(state: { secondMap?: boolean }): BoardEdge[] {
+    return state.secondMap ? SecondMap : FirstMap
+}
+
+// Links on any version of the map, for looking things up by id.
+export const BoardEdges: BoardEdge[] = [...SharedEdges, ...FirstMapEdges, ...SecondMapEdges]
 
 export const BoardEdgesById: Record<string, BoardEdge> = Object.fromEntries(
     BoardEdges.map((boardEdge) => [boardEdge.id, boardEdge])

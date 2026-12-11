@@ -1,4 +1,4 @@
-import { BoardEdges, BoxKind, type BoardEdge } from '../data/board.js'
+import { BoardEdges, boardEdgesFor, BoxKind, type BoardEdge } from '../data/board.js'
 import { StatKind } from '../model/stats.js'
 import { recordActionStat, recordStat } from './stats.js'
 import { CardActionKind } from '../data/cards.js'
@@ -39,7 +39,8 @@ export function networkNodeIds(
     companyId: CompanyId
 ): Set<string> {
     const nodes = new Set<string>()
-    const startEdge = BoardEdges.find((edge) =>
+    const edges = boardEdgesFor(state)
+    const startEdge = edges.find((edge) =>
         edge.boxes.some((box) => box.kind === BoxKind.Start && box.startingCompanyId === companyId)
     )
     if (!startEdge) {
@@ -50,7 +51,7 @@ export function networkNodeIds(
     let grew = true
     while (grew) {
         grew = false
-        for (const edge of BoardEdges) {
+        for (const edge of edges) {
             if (nodes.has(edge.from) === nodes.has(edge.to)) {
                 continue
             }
@@ -94,7 +95,7 @@ export function buildableBoxes(
     }
     const nodes = networkNodeIds(state, companyId)
     const found = new Map<string, BuildableBox>()
-    for (const edge of BoardEdges) {
+    for (const edge of boardEdgesFor(state)) {
         const sides: boolean[] = []
         if (nodes.has(edge.from)) sides.push(true)
         if (nodes.has(edge.to)) sides.push(false)

@@ -1,14 +1,16 @@
 <script lang="ts">
     import { BoardArtSize, BoardBoxLocations, BoxSize } from '@tabletop/rocky-ventures'
-    import boardArt from '$lib/images/board.jpg'
+    import { getGameSession } from '$lib/model/sessionContext.svelte.js'
+    import { boardImageUrl } from '$lib/utils/boardImage.js'
     import type { BoardPicture } from '$lib/utils/boardPicture.js'
 
     // The map as it was at one step: board art plus the track, mines and grid discs of that moment.
     let { picture }: { picture: BoardPicture } = $props()
+    const gameSession = getGameSession()
     const MineTokenRadius = 24
 </script>
 
-<image href={boardArt} x="0" y="0" width={BoardArtSize.width} height={BoardArtSize.height} />
+<image href={boardImageUrl(gameSession.gameState)} x="0" y="0" width={BoardArtSize.width} height={BoardArtSize.height} />
 <!-- Same correction as the live board: the Strathfillan to Dornoch-Dur link costs $7. -->
 <g transform="translate(495.5 703.1)">
     <rect x="-13.5" y="-13.5" width="27" height="27" rx="2" transform="rotate(32)" fill="#ecc96a" stroke="#1d2433" stroke-width="2.6" />
