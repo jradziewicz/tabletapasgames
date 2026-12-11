@@ -1,6 +1,6 @@
 {
     "name": "@tabletop/rocky-ventures",
-    "version": "0.0.61",
+    "version": "0.0.62",
     "type": "module",
     "exports": {
         "import": "./esm/index.js",

@@ -5,6 +5,7 @@ import { CompanyId } from '../data/companies.js'
 import { Definition } from '../definition/gameDefinition.js'
 import type { HydratedRockyVenturesGameState } from '../model/gameState.js'
 import { evaluateRoute, routeNeighbors } from './extract.js'
+import { advanceWeapon } from './grid.js'
 import { buildableBoxes } from './track.js'
 
 const engine = new GameEngine(Definition.runtime)
@@ -52,5 +53,20 @@ describe('the map from 2026-12-11', () => {
         expect(boxIds(state)).toContain('drymen-croick#0')
         state.board.placeTrack('drymen-minnigaff#0', CompanyId.WingedWyrm)
         expect(boxIds(state)).not.toContain('croick-minnigaff#0')
+    })
+
+    it('has the red circle at weapon 4, tool 2 in new games only', () => {
+        for (const newMap of [true, false]) {
+            const state = startedState()
+            if (!newMap) delete state.secondMap
+            const player = state.players[0]!
+            player.weaponLevel = 3
+            player.toolLevel = 2
+            player.gems = 0
+            advanceWeapon(state, player.playerId)
+            expect(player.weaponLevel).toBe(4)
+            expect(player.redMinesUnlocked).toBe(newMap)
+            expect(player.gems).toBe(newMap ? 1 : 0)
+        }
     })
 })

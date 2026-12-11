@@ -689,7 +689,7 @@
                     {@const isWeapon = plan.choice === 'weapon'}
                     {@const fromLevel = isWeapon ? (player?.weaponLevel ?? 0) : (player?.toolLevel ?? 0)}
                     {@const accent = isWeapon ? '#e0574a' : '#4fa3e0'}
-                    {@const unlocksRed = hasRedUnlockAt(plan.destination) && !player?.redMinesUnlocked}
+                    {@const unlocksRed = hasRedUnlockAt(plan.destination, gameState.secondMap) && !player?.redMinesUnlocked}
                     {@const unlocksBlue = hasBlueUnlockAt(plan.destination) && !player?.blueMinesUnlocked}
                     {@const earnsGem =
                         (unlocksRed && unlockEarnsGem(gameState, plan.destination, 'red')) ||

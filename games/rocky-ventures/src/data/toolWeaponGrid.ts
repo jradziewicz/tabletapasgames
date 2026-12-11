@@ -31,7 +31,8 @@ const cellKey = (cell: GridCell) => `${cell.weapon},${cell.tool}`
 
 export const AddedBlockedUpFrom: GridCell[] = [{ weapon: 3, tool: 1 }]
 
-export const RemovedGemCells: GridCell[] = [{ weapon: 4, tool: 2 }]
+// Out of the game until 2026-12-11; a red circle again on the map used from then.
+export const RestoredRedGemCells: GridCell[] = [{ weapon: 4, tool: 2 }]
 
 export const PrintedBlockedUpFrom: GridCell[] = [
     { weapon: 3, tool: 4 },
@@ -74,7 +75,8 @@ export const BlueGemCells: GridCell[] = [
 
 const blockedUpKeys = new Set(BlockedUpFrom.map(cellKey))
 const blockedRightKeys = new Set(BlockedRightFrom.map(cellKey))
-const redGemKeys = new Set(RedGemCells.map(cellKey))
+const SecondMapRedGemCells: GridCell[] = [...RestoredRedGemCells, ...RedGemCells]
+const redGemCellsFor = (secondMap: boolean) => (secondMap ? SecondMapRedGemCells : RedGemCells)
 const blueGemKeys = new Set(BlueGemCells.map(cellKey))
 
 export function canMoveUp(cell: GridCell): boolean {
@@ -85,8 +87,8 @@ export function canMoveRight(cell: GridCell): boolean {
     return cell.tool < MaxToolLevel && !blockedRightKeys.has(cellKey(cell))
 }
 
-export function isRedGemCell(cell: GridCell): boolean {
-    return redGemKeys.has(cellKey(cell))
+export function isRedGemCell(cell: GridCell, secondMap = false): boolean {
+    return redGemCellsFor(secondMap).some((gem) => cellKey(gem) === cellKey(cell))
 }
 
 export function isBlueGemCell(cell: GridCell): boolean {
@@ -95,8 +97,8 @@ export function isBlueGemCell(cell: GridCell): boolean {
 
 // A disc on a red / blue circle, or anywhere directly above one in the same tool column, has that
 // unlock (2026-10-20: with walls removed a player could otherwise pass a circle by entirely).
-export function hasRedUnlockAt(cell: GridCell): boolean {
-    return RedGemCells.some((gem) => gem.tool === cell.tool && cell.weapon >= gem.weapon)
+export function hasRedUnlockAt(cell: GridCell, secondMap = false): boolean {
+    return redGemCellsFor(secondMap).some((gem) => gem.tool === cell.tool && cell.weapon >= gem.weapon)
 }
 
 export function hasBlueUnlockAt(cell: GridCell): boolean {

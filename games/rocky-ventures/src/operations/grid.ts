@@ -40,14 +40,14 @@ export function stepOnGrid(cell: GridCell, direction: GridDirection): GridStepRe
 
 // Whether reaching this cell earns the gem for a new red or blue unlock.
 export function unlockEarnsGem(
-    state: Pick<HydratedRockyVenturesGameState, 'gemOnlyOnCircle'>,
+    state: Pick<HydratedRockyVenturesGameState, 'gemOnlyOnCircle' | 'secondMap'>,
     cell: GridCell,
     color: 'red' | 'blue'
 ): boolean {
     if (!state.gemOnlyOnCircle) {
         return true
     }
-    return color === 'red' ? isRedGemCell(cell) : isBlueGemCell(cell)
+    return color === 'red' ? isRedGemCell(cell, state.secondMap) : isBlueGemCell(cell)
 }
 
 export function moveOnGrid(
@@ -66,7 +66,7 @@ export function moveOnGrid(
     }
     player.weaponLevel = result.cell.weapon
     player.toolLevel = result.cell.tool
-    if (hasRedUnlockAt(result.cell) && !player.redMinesUnlocked) {
+    if (hasRedUnlockAt(result.cell, state.secondMap) && !player.redMinesUnlocked) {
         player.redMinesUnlocked = true
         if (unlockEarnsGem(state, result.cell, 'red')) {
             recordGems(state, playerId, gainGems(state, playerId, 1), 'grid')
