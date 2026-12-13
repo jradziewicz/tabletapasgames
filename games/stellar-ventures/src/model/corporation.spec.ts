@@ -67,3 +67,49 @@ describe('HydratedCorporationState.status (Stalled IPO)', () => {
         expect(noShares.status).toBe(CorporationStatus.Private)
     })
 })
+
+describe('HydratedCorporationState.getPresidentPlayerId', () => {
+    function sharesInOrder(...owners: (string | 'alien')[]): CorporationState['shares'] {
+        return owners.map((owner, index) => ({
+            owner:
+                owner === 'alien'
+                    ? { type: 'alien' as const }
+                    : { type: 'player' as const, playerId: owner },
+            issuedSequence: index * 10
+        }))
+    }
+
+    it('keeps the President on a tie: a challenger must overtake them', () => {
+        // The live Frost Federated case: ChuChu 1, Arnie overtakes 2-1, ChuChu ties 2-2.
+        const corporation = createTestCorporation({
+            shares: sharesInOrder('chuchu', 'arnie', 'alien', 'arnie', 'chuchu')
+        })
+        expect(corporation.getPresidentPlayerId()).toBe('arnie')
+    })
+
+    it('does not hand the Presidency over on a 1-1 tie', () => {
+        const corporation = createTestCorporation({ shares: sharesInOrder('a', 'b') })
+        expect(corporation.getPresidentPlayerId()).toBe('a')
+    })
+
+    it('moves the Presidency to whoever overtakes the President', () => {
+        const corporation = createTestCorporation({ shares: sharesInOrder('a', 'b', 'b') })
+        expect(corporation.getPresidentPlayerId()).toBe('b')
+    })
+
+    it('follows issue order, not array order', () => {
+        const corporation = createTestCorporation({
+            shares: [
+                { owner: { type: 'player', playerId: 'b' }, issuedSequence: 5 },
+                { owner: { type: 'player', playerId: 'a' }, issuedSequence: 1 }
+            ]
+        })
+        expect(corporation.getPresidentPlayerId()).toBe('a')
+    })
+
+    it('has no President without player Shares', () => {
+        expect(createTestCorporation({ shares: sharesInOrder('alien') }).getPresidentPlayerId()).toBe(
+            undefined
+        )
+    })
+})

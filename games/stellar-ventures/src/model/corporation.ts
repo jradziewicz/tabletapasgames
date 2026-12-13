@@ -372,36 +372,33 @@ export class HydratedCorporationState
         return CorporationStatus.Private
     }
 
+    // Whoever holds the most Shares is President, and a tie never takes the Presidency away:
+    // a challenger has to strictly overtake the current President's count (decided by Justin,
+    // 2026-12-13). Derived by replaying Share issuance in the order it happened, since Shares
+    // never change owner once issued.
     getPresidentPlayerId(): string | undefined {
+        const playerShares = this.shares
+            .map((share, index) => ({ share, index }))
+            .filter(({ share }) => share.owner?.type === 'player')
+            .sort(
+                (a, b) =>
+                    (a.share.issuedSequence ?? Infinity) - (b.share.issuedSequence ?? Infinity) ||
+                    a.index - b.index
+            )
+
         const shareCountsByPlayerId = new Map<string, number>()
-        // Ties are broken by whoever bought their (highest-count) share first, so track the
-        // lowest issuedSequence seen for each player as a tiebreaker.
-        const earliestSequenceByPlayerId = new Map<string, number>()
-        for (const share of this.shares) {
+        let presidentPlayerId: string | undefined
+        for (const { share } of playerShares) {
             if (share.owner?.type !== 'player') {
                 continue
             }
             const playerId = share.owner.playerId
-            shareCountsByPlayerId.set(playerId, (shareCountsByPlayerId.get(playerId) ?? 0) + 1)
-            if (share.issuedSequence !== undefined) {
-                const earliest = earliestSequenceByPlayerId.get(playerId)
-                if (earliest === undefined || share.issuedSequence < earliest) {
-                    earliestSequenceByPlayerId.set(playerId, share.issuedSequence)
-                }
-            }
-        }
-
-        let presidentPlayerId: string | undefined
-        let highestShareCount = 0
-        let presidentEarliestSequence = Infinity
-        for (const [playerId, shareCount] of shareCountsByPlayerId) {
-            const earliestSequence = earliestSequenceByPlayerId.get(playerId) ?? Infinity
-            if (
-                shareCount > highestShareCount ||
-                (shareCount === highestShareCount && earliestSequence < presidentEarliestSequence)
-            ) {
-                highestShareCount = shareCount
-                presidentEarliestSequence = earliestSequence
+            const count = (shareCountsByPlayerId.get(playerId) ?? 0) + 1
+            shareCountsByPlayerId.set(playerId, count)
+            const presidentCount = presidentPlayerId
+                ? (shareCountsByPlayerId.get(presidentPlayerId) ?? 0)
+                : 0
+            if (playerId !== presidentPlayerId && count > presidentCount) {
                 presidentPlayerId = playerId
             }
         }
