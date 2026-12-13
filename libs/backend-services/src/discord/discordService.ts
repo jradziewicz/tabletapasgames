@@ -9,8 +9,13 @@ import {
 
 import { UserService } from '../users/userService.js'
 import { NotificationService } from '../notifications/notificationService.js'
-import { DiscordTransport } from '../notifications/transports/discordTransport.js'
+import {
+    CANNOT_DM_USER_CODES,
+    DiscordTransport
+} from '../notifications/transports/discordTransport.js'
 import { TransportType } from '../notifications/transports/notificationTransport.js'
+import { NotificationSubscription } from '../notifications/subscriptions/notificationSubscription.js'
+import { DiscordSubscription } from '../notifications/subscriptions/discordSubscription.js'
 import { DiscordBotUnavailableError, DiscordNotLinkedError } from '../notifications/errors.js'
 
 const NOTIFY_COMMAND_NAME = 'notify'
@@ -56,6 +61,47 @@ export class DiscordService {
                 subscription.discordUserId === discordUserId
         )
         return { available: this.available, discordUserId, enabled }
+    }
+
+    // Whether this player has bot DMs turned on, i.e. uses the Discord bot for notifications.
+    async hasDmSubscription(userId: string): Promise<boolean> {
+        if (!this.discordTransport) {
+            return false
+        }
+        return (await this.findDmSubscription(userId)) !== undefined
+    }
+
+    // DMs a player through the bot if they have bot DMs turned on. Returns whether Discord took
+    // the message, so callers can fall back to another channel (email) when it didn't.
+    async sendDirectMessage(userId: string, message: string): Promise<boolean> {
+        if (!this.discordTransport) {
+            return false
+        }
+        const subscription = await this.findDmSubscription(userId)
+        if (!subscription) {
+            return false
+        }
+        const result = await this.discordTransport.sendMessage({
+            userId: subscription.discordUserId,
+            message
+        })
+        if (result.code !== undefined && CANNOT_DM_USER_CODES.includes(result.code)) {
+            // Same as the notification path: nothing will get through until they re-add the app.
+            await this.notificationService.unregisterNotificationSubscription(
+                DiscordTransport.identifierForDiscordUser(subscription.discordUserId)
+            )
+        }
+        return result.status >= 200 && result.status < 300
+    }
+
+    private async findDmSubscription(userId: string): Promise<DiscordSubscription | undefined> {
+        const subscriptions = await this.notificationService.findNotificationSubscriptions(
+            `user-${userId}`
+        )
+        return subscriptions.find(
+            (subscription: NotificationSubscription): subscription is DiscordSubscription =>
+                subscription.transport === TransportType.Discord && 'discordUserId' in subscription
+        )
     }
 
     // Turns bot DMs on for a signed-in user. A test DM goes out first so a player who can't be

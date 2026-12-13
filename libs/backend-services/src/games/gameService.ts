@@ -75,6 +75,7 @@ import {
     NotificationDistributionMethod,
     NotificationService
 } from '../notifications/notificationService.js'
+import { TransportType } from '../notifications/transports/notificationTransport.js'
 import {
     DisallowedUndoError,
     DisallowedPlayerVoteError,
@@ -2497,13 +2498,33 @@ export class GameService {
             // I'm not sure why we send the email through the task, when
             // it could just get it on the other end.
             const user = await this.userService.getUser(userId)
-            if (user && receivesGameAndCompetitionEmail(user)) {
+            if (!user) continue
+            // Players who use the Discord bot get a DM instead of the email; the task decides
+            // which, and falls back to the email if the DM doesn't go through.
+            if (
+                receivesGameAndCompetitionEmail(user) ||
+                (await this.hasDiscordDmSubscription(user.id))
+            ) {
                 await this.taskService.sendGameEndEmail({
                     userId: user.id,
                     gameId: game.id,
-                    toEmail: user.email
+                    toEmail: user.email ?? ''
                 })
             }
+        }
+    }
+
+    private async hasDiscordDmSubscription(userId: string): Promise<boolean> {
+        try {
+            const subscriptions = await this.notificationService.findNotificationSubscriptions(
+                `user-${userId}`
+            )
+            return subscriptions.some(
+                (subscription) => subscription.transport === TransportType.Discord
+            )
+        } catch (e) {
+            console.log('Error checking Discord subscription for game end notice', e)
+            return false
         }
     }
 
