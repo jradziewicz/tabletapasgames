@@ -1,8 +1,8 @@
-import shipLevel1 from '$lib/images/ships/shipLevel1.png'
-import shipLevel2 from '$lib/images/ships/shipLevel2.png'
-import shipLevel3 from '$lib/images/ships/shipLevel3.png'
-import shipLevel5 from '$lib/images/ships/shipLevel5.png'
-import shipLevel8 from '$lib/images/ships/shipLevel8.png'
+import shipLevel1 from '$lib/images/ships/shipLevel1.webp'
+import shipLevel2 from '$lib/images/ships/shipLevel2.webp'
+import shipLevel3 from '$lib/images/ships/shipLevel3.webp'
+import shipLevel5 from '$lib/images/ships/shipLevel5.webp'
+import shipLevel8 from '$lib/images/ships/shipLevel8.webp'
 
 // Real vector Ship-icon renders (clean upright outlines, one per Ship level) - shared by every
 // place a specific Ship's own art is needed: the Shipyard picker (ShipyardPanel.svelte) and the

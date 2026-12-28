@@ -1,6 +1,6 @@
 import type { BoundingBox, Point } from '@tabletop/common'
 import { BoardMap } from '@tabletop/stellar-ventures'
-import boardAlphaArt from '$lib/images/boardAlpha.jpg'
+import boardAlphaArt from '$lib/images/boardAlpha.webp'
 import boardBordersTaxesArt from '$lib/images/boardBordersTaxes.jpg'
 
 export interface PrintedBoardPanels {

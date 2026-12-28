@@ -32,13 +32,13 @@
     } from '$lib/utils/agreementTileDisplay.js'
     import { getGameSession } from '$lib/model/sessionContext.svelte.js'
     import CreditsIcon from './CreditsIcon.svelte'
-    import agreementTrackArt from '$lib/images/trackers/theAgreement.png'
-    import alienPlanetIcon from '$lib/images/agreement/alienPlanetIcon.png'
-    import alienMarker from '$lib/images/markers/alien.png'
-    import agreementBonusTagMask2p from '$lib/images/trackers/agreementBonusTagMask2p.png'
-    import agreementBonusTagMask3p from '$lib/images/trackers/agreementBonusTagMask3p.png'
-    import agreementBonusTagMask4p from '$lib/images/trackers/agreementBonusTagMask4p.png'
-    import agreementBonusTagMask5p from '$lib/images/trackers/agreementBonusTagMask5p.png'
+    import agreementTrackArt from '$lib/images/trackers/theAgreement.webp'
+    import alienPlanetIcon from '$lib/images/agreement/alienPlanetIcon.webp'
+    import alienMarker from '$lib/images/markers/alien.webp'
+    import agreementBonusTagMask2p from '$lib/images/trackers/agreementBonusTagMask2p.webp'
+    import agreementBonusTagMask3p from '$lib/images/trackers/agreementBonusTagMask3p.webp'
+    import agreementBonusTagMask4p from '$lib/images/trackers/agreementBonusTagMask4p.webp'
+    import agreementBonusTagMask5p from '$lib/images/trackers/agreementBonusTagMask5p.webp'
 
     // Sign The Agreement (rulebook page 22) - offered immediately after a build lands on an
     // Alien Planet with a still-hidden tile, once the Corporation meets every requirement (see

@@ -12,7 +12,7 @@
         CorporationShareCertificateIcons,
         SHARE_CERTIFICATE_ASPECT
     } from '$lib/utils/corporationDisplay.js'
-    import alienShareBack from '$lib/images/shares/alienShareBack.png'
+    import alienShareBack from '$lib/images/shares/alienShareBack.webp'
     import DividendChartPanel from './DividendChartPanel.svelte'
 
     // Hostile Takeover / Share Liquidation's own dramatic reveal (rulebook page 21, steps 2-3),

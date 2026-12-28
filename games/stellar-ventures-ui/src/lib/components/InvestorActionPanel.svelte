@@ -19,7 +19,7 @@
     import { ShipLevelIcons } from '$lib/utils/shipDisplay.js'
     import { InvestorActionDiscIcons } from '$lib/utils/investorDisplay.js'
     import { PlayerVoteTokenIcons } from '$lib/utils/playerSymbolDisplay.js'
-    import investorActionRow from '$lib/images/investor/investorActionRow.png'
+    import investorActionRow from '$lib/images/investor/investorActionRow.webp'
     import CorporationInfoBox from './CorporationInfoBox.svelte'
     import CreditsIcon from './CreditsIcon.svelte'
     import OutpostIcon from './OutpostIcon.svelte'

@@ -2,12 +2,12 @@
     import { getGameSession } from '$lib/model/sessionContext.svelte.js'
     import type { ShipyardSection } from '@tabletop/stellar-ventures'
     import { ShipLevelIcons, ShipAspect } from '$lib/utils/shipDisplay.js'
-    import shipyardBanner from '$lib/images/shipyard/shipyardPanel.png'
-    import alienTile0 from '$lib/images/shipyard/alienTile0.png'
-    import alienTile1 from '$lib/images/shipyard/alienTile1.png'
-    import alienTile2 from '$lib/images/shipyard/alienTile2.png'
-    import alienTile3 from '$lib/images/shipyard/alienTile3.png'
-    import alienTileHidden from '$lib/images/shipyard/alienTileHidden.png'
+    import shipyardBanner from '$lib/images/shipyard/shipyardPanel.webp'
+    import alienTile0 from '$lib/images/shipyard/alienTile0.webp'
+    import alienTile1 from '$lib/images/shipyard/alienTile1.webp'
+    import alienTile2 from '$lib/images/shipyard/alienTile2.webp'
+    import alienTile3 from '$lib/images/shipyard/alienTile3.webp'
+    import alienTileHidden from '$lib/images/shipyard/alienTileHidden.webp'
 
     const gameSession = getGameSession()
 
@@ -342,7 +342,7 @@
         class="relative mb-3"
         style="aspect-ratio: 4409 / 741; width: 100%; container-type: inline-size;"
     >
-        <img
+        <img fetchpriority="low"
             src={shipyardBanner}
             alt="The Shipyard track, as printed on the board"
             class="absolute inset-0 h-full w-full rounded-lg border border-[#3a4166]"

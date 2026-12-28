@@ -34,9 +34,9 @@
     import CreditsIcon from './CreditsIcon.svelte'
     import { ShipLevelIcons } from '$lib/utils/shipDisplay.js'
     import CreditsText from './CreditsText.svelte'
-    import alienTechCube from '$lib/images/investor/alienTechCube.png'
-    import alienHead from '$lib/images/markers/alien.png'
-    import alienShareBack from '$lib/images/shares/alienShareBack.png'
+    import alienTechCube from '$lib/images/investor/alienTechCube.webp'
+    import alienHead from '$lib/images/markers/alien.webp'
+    import alienShareBack from '$lib/images/shares/alienShareBack.webp'
 
     const gameSession = getGameSession()
 
@@ -251,7 +251,7 @@
                     >
                         <div class="flex items-center gap-2 font-semibold">
                             {#if PlayerSymbolIcons[gameSession.colors.getPlayerColor(playerState.playerId)]}
-                                <img
+                                <img fetchpriority="high"
                                     src={PlayerSymbolIcons[gameSession.colors.getPlayerColor(playerState.playerId)]}
                                     alt="Player token"
                                     class="h-3.5 w-3.5 shrink-0"
@@ -351,7 +351,7 @@
                                             : 'Show value if the Hostile Takeover were assessed now'}
                                         aria-pressed={takeoverPreview}
                                     >
-                                        <img src={alienHead} alt="Hostile Takeover preview" class="h-4 w-4 object-contain" />
+                                        <img fetchpriority="high" src={alienHead} alt="Hostile Takeover preview" class="h-4 w-4 object-contain" />
                                     </button>
                                 </div>
                             </div>
@@ -369,7 +369,7 @@
                         <span class="flex items-center gap-0.5">
                             {#each { length: piecesShown(playerState.boardroomVotes) } as _, index (index)}
                                 {#if PlayerVoteTokenIcons[voteColor]}
-                                    <img
+                                    <img fetchpriority="high"
                                         src={PlayerVoteTokenIcons[voteColor]}
                                         alt="Boardroom Vote"
                                         class="h-3 w-3 object-contain"
@@ -382,7 +382,7 @@
                         </span>
                         <span class="flex items-center gap-0.5">
                             {#each { length: piecesShown(playerState.alienTechCubes) } as _, index (index)}
-                                <img
+                                <img fetchpriority="high"
                                     src={alienTechCube}
                                     alt="Alien Technology cube"
                                     class="h-3 w-3 object-contain"
@@ -405,7 +405,7 @@
                                 {@const signed = hasSigned(holding.corporationId)}
                                 <div class="flex items-center justify-between">
                                     <div class="flex items-center gap-2">
-                                        <img
+                                        <img fetchpriority="high"
                                             src={CorporationLogoIcons[holding.corporationId]}
                                             alt=""
                                             class="h-6 shrink-0 drop-shadow"
@@ -436,7 +436,7 @@
                                              Hostile Takeover: Shares that would be taken over flip to
                                              their green Alien side. -->
                                         {#each { length: holding.count } as _, index (index)}
-                                            <img
+                                            <img fetchpriority="high"
                                                 src={takenOver ? alienShareBack : CorporationShareCertificateIcons[holding.corporationId]}
                                                 alt={takenOver ? 'Share - taken over by the Aliens' : 'Share'}
                                                 class="h-4 shrink-0 rounded-[2px] shadow-sm"
@@ -506,7 +506,7 @@
                         style:color={headerTextColor(borderColor)}
                     >
                         <div class="flex items-center gap-2 font-semibold">
-                            <img
+                            <img fetchpriority="high"
                                 src={CorporationLogoIcons[corporation.id]}
                                 alt=""
                                 class="h-5 shrink-0 drop-shadow"
@@ -584,7 +584,7 @@
                                 {#if ships.levels.length > 0}
                                     <div class="mt-0.5 flex flex-wrap items-center gap-1">
                                         {#each ships.levels as level, index (index)}
-                                            <img
+                                            <img fetchpriority="high"
                                                 src={ShipLevelIcons[level]}
                                                 alt="Level {level} Ship"
                                                 title="Level {level} Ship"
@@ -610,7 +610,7 @@
                             {#if (corporation.cargoBoostCubesOnCharter ?? 0) > 0}
                                 <div class="mt-0.5 flex flex-wrap items-center gap-1">
                                     {#each Array.from({ length: corporation.cargoBoostCubesOnCharter ?? 0 }, (_, i) => i) as index (index)}
-                                        <img src={alienTechCube} alt="Alien Tech" title="Alien Tech" class="h-5 w-5 object-contain" />
+                                        <img fetchpriority="high" src={alienTechCube} alt="Alien Tech" title="Alien Tech" class="h-5 w-5 object-contain" />
                                     {/each}
                                 </div>
                             {:else}
@@ -623,7 +623,7 @@
                             </div>
                             {#if corporation.wormholeActive}
                                 <div class="mt-0.5 flex items-center">
-                                    <img src={alienTechCube} alt="Wormhole Technology active" title="Wormhole Technology active" class="h-5 w-5 object-contain" />
+                                    <img fetchpriority="high" src={alienTechCube} alt="Wormhole Technology active" title="Wormhole Technology active" class="h-5 w-5 object-contain" />
                                 </div>
                             {:else}
                                 <div class="text-[11px] text-[#7f88ad]">Not active</div>
@@ -682,7 +682,7 @@
                                     class="flex items-center gap-1"
                                     title="Has not signed The Agreement"
                                 >
-                                    <img
+                                    <img fetchpriority="high"
                                         src={CorporationAgreementTokenIcons[corporation.id]}
                                         alt="Has not signed The Agreement"
                                         class="h-6 w-auto drop-shadow"

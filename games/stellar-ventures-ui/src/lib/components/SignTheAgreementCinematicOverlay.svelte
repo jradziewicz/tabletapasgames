@@ -33,7 +33,7 @@
         findSignedAgreementHex
     } from '$lib/utils/agreementTileDisplay.js'
     import CreditsIcon from './CreditsIcon.svelte'
-    import alienHead from '$lib/images/markers/alien.png'
+    import alienHead from '$lib/images/markers/alien.webp'
 
     const gameSession = getGameSession()
 

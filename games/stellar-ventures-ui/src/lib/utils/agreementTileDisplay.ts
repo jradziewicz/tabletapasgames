@@ -1,10 +1,10 @@
 import type { CorporationId, Hex } from '@tabletop/stellar-ventures'
-import alienAgreementTile4 from '$lib/images/agreement/alienAgreementTile4.png'
-import alienTile0 from '$lib/images/shipyard/alienTile0.png'
-import alienTile1 from '$lib/images/shipyard/alienTile1.png'
-import alienTile2 from '$lib/images/shipyard/alienTile2.png'
-import alienTile3 from '$lib/images/shipyard/alienTile3.png'
-import alienHexBack from '$lib/images/board/alienHexBack.png'
+import alienAgreementTile4 from '$lib/images/agreement/alienAgreementTile4.webp'
+import alienTile0 from '$lib/images/shipyard/alienTile0.webp'
+import alienTile1 from '$lib/images/shipyard/alienTile1.webp'
+import alienTile2 from '$lib/images/shipyard/alienTile2.webp'
+import alienTile3 from '$lib/images/shipyard/alienTile3.webp'
+import alienHexBack from '$lib/images/board/alienHexBack.webp'
 
 // The 10 Alien Agreement Tiles (rulebook's "10 x Alien Agreement Tiles" component, Setup step 6:
 // "shuffle... deal 1 face-down to each of the 7 Alien Planet hexes... returning the other 3 to

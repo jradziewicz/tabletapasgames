@@ -1,10 +1,10 @@
 import { Color } from '@tabletop/common'
-import investorBoardArt from '$lib/images/investor/investorBoard.png'
-import markerPersonMagenta from '$lib/images/investor/markerPersonMagenta.png'
-import markerWedgeGreen from '$lib/images/investor/markerWedgeGreen.png'
-import markerFlagOrange from '$lib/images/investor/markerFlagOrange.png'
-import markerZigzagTeal from '$lib/images/investor/markerZigzagTeal.png'
-import markerBarsBlue from '$lib/images/investor/markerBarsBlue.png'
+import investorBoardArt from '$lib/images/investor/investorBoard.webp'
+import markerPersonMagenta from '$lib/images/investor/markerPersonMagenta.webp'
+import markerWedgeGreen from '$lib/images/investor/markerWedgeGreen.webp'
+import markerFlagOrange from '$lib/images/investor/markerFlagOrange.webp'
+import markerZigzagTeal from '$lib/images/investor/markerZigzagTeal.webp'
+import markerBarsBlue from '$lib/images/investor/markerBarsBlue.webp'
 
 // The Investor Board - each player's own mat for taking an Investor Shenanigans/Alien Tech
 // Shenanigans action. Used to show that player's Liquid/Frozen Funds as physical Money tokens

@@ -8,7 +8,7 @@
         CorporationShareCertificateIcons,
         SHARE_CERTIFICATE_ASPECT
     } from '$lib/utils/corporationDisplay.js'
-    import alienTechCube from '$lib/images/investor/alienTechCube.png'
+    import alienTechCube from '$lib/images/investor/alienTechCube.webp'
     import InvestorBoard from './InvestorBoard.svelte'
 
     const gameSession = getGameSession()

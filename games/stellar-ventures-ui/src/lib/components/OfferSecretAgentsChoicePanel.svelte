@@ -11,7 +11,7 @@
         AlienAgreementTileRevealedIcons
     } from '$lib/utils/agreementTileDisplay.js'
     import { getGameSession } from '$lib/model/sessionContext.svelte.js'
-    import alienMarker from '$lib/images/markers/alien.png'
+    import alienMarker from '$lib/images/markers/alien.webp'
 
     // Secret Agents' Mining Capacity choice (Amethyst Agency's own Formation Power, Glossary
     // page 29) - offered immediately after a build lands Amethyst on an Alien Planet with a

@@ -16,22 +16,22 @@
     // BorderZoneColors in borderZoneDisplay.ts for those same three colors). The two images
     // aren't pixel-identical re-crops of each other (their aspect ratios differ by about 0.8%),
     // so which one is showing also picks which grid-geometry constants below apply.
-    import dividendChartAlpha from '$lib/images/shipyard/dividendChart.png'
-    import dividendChartBordersAndTaxes from '$lib/images/shipyard/dividendChartBordersAndTaxes.png'
-    import gambogeGuildMarker from '$lib/images/markers/gambogeGuild.png'
-    import pinkIncMarker from '$lib/images/markers/pinkInc.png'
-    import scarletSyndicateMarker from '$lib/images/markers/scarletSyndicate.png'
-    import ceruleanCouncilMarker from '$lib/images/markers/ceruleanCouncil.png'
-    import frostFederatedMarker from '$lib/images/markers/frostFederated.png'
-    import amethystAgencyMarker from '$lib/images/markers/amethystAgency.png'
-    import alienMarker from '$lib/images/markers/alien.png'
-    import gambogeGuild40Plus from '$lib/images/markers/gambogeGuild40Plus.png'
-    import pinkInc40Plus from '$lib/images/markers/pinkInc40Plus.png'
-    import scarletSyndicate40Plus from '$lib/images/markers/scarletSyndicate40Plus.png'
-    import ceruleanCouncil40Plus from '$lib/images/markers/ceruleanCouncil40Plus.png'
-    import frostFederated40Plus from '$lib/images/markers/frostFederated40Plus.png'
-    import amethystAgency40Plus from '$lib/images/markers/amethystAgency40Plus.png'
-    import alien40Plus from '$lib/images/markers/alien40Plus.png'
+    import dividendChartAlpha from '$lib/images/shipyard/dividendChart.webp'
+    import dividendChartBordersAndTaxes from '$lib/images/shipyard/dividendChartBordersAndTaxes.webp'
+    import gambogeGuildMarker from '$lib/images/markers/gambogeGuild.webp'
+    import pinkIncMarker from '$lib/images/markers/pinkInc.webp'
+    import scarletSyndicateMarker from '$lib/images/markers/scarletSyndicate.webp'
+    import ceruleanCouncilMarker from '$lib/images/markers/ceruleanCouncil.webp'
+    import frostFederatedMarker from '$lib/images/markers/frostFederated.webp'
+    import amethystAgencyMarker from '$lib/images/markers/amethystAgency.webp'
+    import alienMarker from '$lib/images/markers/alien.webp'
+    import gambogeGuild40Plus from '$lib/images/markers/gambogeGuild40Plus.webp'
+    import pinkInc40Plus from '$lib/images/markers/pinkInc40Plus.webp'
+    import scarletSyndicate40Plus from '$lib/images/markers/scarletSyndicate40Plus.webp'
+    import ceruleanCouncil40Plus from '$lib/images/markers/ceruleanCouncil40Plus.webp'
+    import frostFederated40Plus from '$lib/images/markers/frostFederated40Plus.webp'
+    import amethystAgency40Plus from '$lib/images/markers/amethystAgency40Plus.webp'
+    import alien40Plus from '$lib/images/markers/alien40Plus.webp'
 
     const gameSession = getGameSession()
 
@@ -521,7 +521,7 @@
 
 <div class="h-full overflow-y-auto p-4 text-[#e6e9f5]">
     <div class="relative mx-auto w-full max-w-md" style="aspect-ratio: {CHART_WIDTH} / {CHART_HEIGHT};">
-        <img
+        <img fetchpriority="low"
             src={dividendChart}
             alt="Mining Capacity and Dividend Payout chart, as printed on the board"
             class="absolute inset-0 h-full w-full rounded-lg border border-[#3a4166]"

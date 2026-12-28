@@ -1,7 +1,7 @@
 <script lang="ts">
-    import creditsWhite from '$lib/images/currency/creditsWhite.png'
-    import creditsBlack from '$lib/images/currency/creditsBlack.png'
-    import creditsGreen from '$lib/images/currency/creditsGreen.png'
+    import creditsWhite from '$lib/images/currency/creditsWhite.webp'
+    import creditsBlack from '$lib/images/currency/creditsBlack.webp'
+    import creditsGreen from '$lib/images/currency/creditsGreen.webp'
 
     // The Credits currency symbol, as a real icon (extracted from the game's own Credits art)
     // rather than the "₮" placeholder character it replaces everywhere in this UI. Sized in em

@@ -2,9 +2,9 @@
     import { MachineState } from '@tabletop/stellar-ventures'
     import { getGameSession } from '$lib/model/sessionContext.svelte.js'
     import { describeGamePhase } from '$lib/utils/phaseLabel.js'
-    import roundTrackerArt from '$lib/images/trackers/roundTracker.png'
-    import eraTrackerToken from '$lib/images/trackers/eraTracker.png'
-    import roundFlowMarker from '$lib/images/trackers/roundFlowMarker.png'
+    import roundTrackerArt from '$lib/images/trackers/roundTracker.webp'
+    import eraTrackerToken from '$lib/images/trackers/eraTracker.webp'
+    import roundFlowMarker from '$lib/images/trackers/roundFlowMarker.webp'
 
     const gameSession = getGameSession()
 
@@ -126,7 +126,7 @@
          above still lined up, since they're all positioned as percentages of this same wrapping
          div. -->
     <div class="relative w-1/2 overflow-hidden rounded-lg">
-        <img src={roundTrackerArt} alt="Round Tracker" class="block w-full" />
+        <img fetchpriority="low" src={roundTrackerArt} alt="Round Tracker" class="block w-full" />
 
         {#if highlightedEra}
             <img

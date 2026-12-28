@@ -9,7 +9,7 @@
         SHARE_CERTIFICATE_ASPECT
     } from '$lib/utils/corporationDisplay.js'
     import { ShipLevelIcons } from '$lib/utils/shipDisplay.js'
-    import alienTechCube from '$lib/images/investor/alienTechCube.png'
+    import alienTechCube from '$lib/images/investor/alienTechCube.webp'
     import MoneyStack from './MoneyStack.svelte'
 
     // The Corporation Charter's own printed art, with a live overlay of that Corporation's
@@ -159,7 +159,7 @@
 </script>
 
 <div class="relative h-full w-full">
-    <img
+    <img fetchpriority="low"
         src={CorporationCharterIcons[corporationId]}
         alt="{CorporationDisplayNames[corporationId]} Charter"
         class="absolute inset-0 h-full w-full object-contain"

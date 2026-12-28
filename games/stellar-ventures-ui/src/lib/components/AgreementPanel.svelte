@@ -33,8 +33,8 @@
         POWER_CARD_ASPECT,
         type PowerCardSide
     } from '$lib/utils/corporatePowerImages.js'
-    import agreementTrackArt from '$lib/images/trackers/theAgreement.png'
-    import alienPlanetIcon from '$lib/images/agreement/alienPlanetIcon.png'
+    import agreementTrackArt from '$lib/images/trackers/theAgreement.webp'
+    import alienPlanetIcon from '$lib/images/agreement/alienPlanetIcon.webp'
 
     const gameSession = getGameSession()
 
@@ -146,7 +146,7 @@
          art itself (same placement OfferSignTheAgreementPanel.svelte uses for its own one
          Corporation's reveal), not in a separate row below it. -->
     <div class="relative mb-4 overflow-hidden rounded-lg">
-        <img src={agreementTrackArt} alt="The Agreement" class="block w-full" />
+        <img fetchpriority="low" src={agreementTrackArt} alt="The Agreement" class="block w-full" />
         {#each planetCounts as count, index (count)}
             {@const signed = signedCorporationsByPlanetCount.get(count) ?? []}
             {#if signed.length > 0}

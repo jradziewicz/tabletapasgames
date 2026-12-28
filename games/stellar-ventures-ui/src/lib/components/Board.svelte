@@ -37,11 +37,11 @@
     import { closedBorderEdgesForLevel } from '$lib/utils/closedBorders.js'
     import { borderClosedReveal } from '$lib/model/borderClosedReveal.svelte.js'
     import { borderZoneDisplay } from '$lib/utils/borderZoneDisplay.js'
-    import creditsWhite from '$lib/images/currency/creditsWhite.png'
-    import alienHexBack from '$lib/images/board/alienHexBack.png'
-    import alienTechCube from '$lib/images/investor/alienTechCube.png'
-    import corporateTurnOrderFrame from '$lib/images/trackers/corporateTurnOrder.png'
-    import loansBox from '$lib/images/trackers/loansBox.png'
+    import creditsWhite from '$lib/images/currency/creditsWhite.webp'
+    import alienHexBack from '$lib/images/board/alienHexBack.webp'
+    import alienTechCube from '$lib/images/investor/alienTechCube.webp'
+    import corporateTurnOrderFrame from '$lib/images/trackers/corporateTurnOrder.webp'
+    import loansBox from '$lib/images/trackers/loansBox.webp'
 
     const gameSession = getGameSession()
 

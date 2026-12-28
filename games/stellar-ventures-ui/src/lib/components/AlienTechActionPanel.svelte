@@ -10,8 +10,8 @@
     import { getGameSession } from '$lib/model/sessionContext.svelte.js'
     import { CorporationDisplayNames, CorporationLogoIcons, CorporationLogoAspect } from '$lib/utils/corporationDisplay.js'
     import { InvestorActionDiscIcons } from '$lib/utils/investorDisplay.js'
-    import alienTechActionRow from '$lib/images/investor/alienTechActionRow.png'
-    import alienTechCube from '$lib/images/investor/alienTechCube.png'
+    import alienTechActionRow from '$lib/images/investor/alienTechActionRow.webp'
+    import alienTechCube from '$lib/images/investor/alienTechCube.webp'
     import LeakedResearchConfirmPanel from './LeakedResearchConfirmPanel.svelte'
     import AlienEngineeringPanel from './AlienEngineeringPanel.svelte'
 

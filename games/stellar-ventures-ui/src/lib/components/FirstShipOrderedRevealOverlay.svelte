@@ -32,11 +32,11 @@
     import type { StellarVenturesGameSession } from '$lib/model/session.svelte.js'
     import { type CorporationId } from '@tabletop/stellar-ventures'
     import DividendChartPanel from './DividendChartPanel.svelte'
-    import alienTile0 from '$lib/images/shipyard/alienTile0.png'
-    import alienTile1 from '$lib/images/shipyard/alienTile1.png'
-    import alienTile2 from '$lib/images/shipyard/alienTile2.png'
-    import alienTile3 from '$lib/images/shipyard/alienTile3.png'
-    import alienTileHidden from '$lib/images/shipyard/alienTileHidden.png'
+    import alienTile0 from '$lib/images/shipyard/alienTile0.webp'
+    import alienTile1 from '$lib/images/shipyard/alienTile1.webp'
+    import alienTile2 from '$lib/images/shipyard/alienTile2.webp'
+    import alienTile3 from '$lib/images/shipyard/alienTile3.webp'
+    import alienTileHidden from '$lib/images/shipyard/alienTileHidden.webp'
 
     // Same Alien Shipyard Tile art ShipyardPanel.svelte itself uses (its own AlienTileRevealedIcons -
     // duplicated here rather than imported/shared, same as agreementTileDisplay.ts's own separate

@@ -1,7 +1,7 @@
-import money1 from '$lib/images/currency/money1.png'
-import money5 from '$lib/images/currency/money5.png'
-import money10 from '$lib/images/currency/money10.png'
-import money50 from '$lib/images/currency/money50.png'
+import money1 from '$lib/images/currency/money1.webp'
+import money5 from '$lib/images/currency/money5.webp'
+import money10 from '$lib/images/currency/money10.webp'
+import money50 from '$lib/images/currency/money50.webp'
 
 // The four physical Money token denominations cut from the game's punchboard, largest first so
 // callers building a "how you'd actually pay this out at the table" breakdown (see
