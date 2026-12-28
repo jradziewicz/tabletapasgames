@@ -216,6 +216,14 @@
         const luminance = 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
         return luminance > 0.5 ? '#0b0e1a' : '#ffffff'
     }
+
+    function sparePartsShips(corporationId: CorporationId) {
+        const { sparePartsParkedCorporationId, sparePartsParkedShipLevel } = gameSession.gameState
+        return sparePartsParkedCorporationId === corporationId &&
+            sparePartsParkedShipLevel !== undefined
+            ? [{ label: 'Spare Parts', levels: [sparePartsParkedShipLevel] }]
+            : []
+    }
 </script>
 
 <div class="space-y-4 p-2 text-[#e6e9f5]">
@@ -568,7 +576,7 @@
                     <!-- Ships - Ordered (paid for, not yet arrived) and Delivered, as the same
                          Ship icons the Charter shows, in two columns like the row above. -->
                     <div class="flex divide-x divide-[#2a3155] border-b border-[#2a3155]">
-                        {#each [{ label: 'Ordered', levels: corporation.orderedShipLevels }, { label: 'Delivered', levels: corporation.deliveredShipLevels }] as ships (ships.label)}
+                        {#each [{ label: 'Ordered', levels: corporation.orderedShipLevels }, { label: 'Delivered', levels: corporation.deliveredShipLevels }, ...sparePartsShips(corporation.id)] as ships (ships.label)}
                             <div class="flex-1 px-3 py-1.5">
                                 <div class="text-[10px] uppercase tracking-widest text-[#7f88ad]">
                                     {ships.label}

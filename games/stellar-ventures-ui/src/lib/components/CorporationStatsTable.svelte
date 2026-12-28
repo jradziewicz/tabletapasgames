@@ -32,11 +32,6 @@
     const payoutPerShare = $derived(
         dividendPayoutPerShare(corporation.cargo, miningCapacity, corporation.status)
     )
-    const sparePartsShipLevel = $derived(
-        gameSession.gameState.sparePartsParkedCorporationId === corporationId
-            ? gameSession.gameState.sparePartsParkedShipLevel
-            : undefined
-    )
     const outpostSupply = $derived(OutpostSupplyByCorporationId[corporationId])
     const outpostsBuilt = $derived(outpostSupply - corporation.unbuiltOutposts)
 
@@ -194,16 +189,6 @@
                     {shipLevelsLabel(corporation.deliveredShipLevels)}
                 </td>
             </tr>
-            {#if sparePartsShipLevel !== undefined}
-                <tr class="border-b border-[#2a3155]">
-                    <th class="px-3 py-1.5 text-left text-[10px] font-semibold uppercase tracking-widest text-[#7f88ad]">
-                        Ship on Spare Parts
-                    </th>
-                    <td class="px-3 py-1.5 text-right font-mono font-semibold text-[#e6e9f5]">
-                        {shipLevelsLabel([sparePartsShipLevel])}
-                    </td>
-                </tr>
-            {/if}
             <tr class={corporation.powers.length > 0 ? 'border-b border-[#2a3155] bg-[#161b38]' : 'bg-[#161b38]'}>
                 <th class="px-3 py-1.5 text-left text-[10px] font-semibold uppercase tracking-widest text-[#7f88ad]">
                     Wormhole Active
