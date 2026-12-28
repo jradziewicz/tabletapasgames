@@ -4,6 +4,7 @@ import { GameAction, HydratableAction, MachineContext, assertExists } from '@tab
 import { HydratedStellarVenturesGameState } from '../model/gameState.js'
 import { ActionType } from '../definition/actions.js'
 import { dividendPayoutPerShare } from '../operations/dividends.js'
+import { CorporatePowerId } from '../model/corporation.js'
 import { effectiveMiningCapacityForCorporation } from '../operations/corporatePowers.js'
 
 // Unlike every other action in this game, PayDividends has no playerId - it's a System action
@@ -87,6 +88,9 @@ export class HydratedPayDividends
         if (state.sparePartsParkedCorporationId === corporationId) {
             state.sparePartsParkedCorporationId = undefined
             state.sparePartsParkedShipLevel = undefined
+            corporation.powers = corporation.powers.filter(
+                (power) => power.id !== CorporatePowerId.SpareParts
+            )
             state.recomputeCargo()
         }
 

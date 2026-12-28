@@ -313,5 +313,21 @@ describe('applyScrappingEvent', () => {
             expect(pink.cargo).toBe(5) // 2 Delivered + the still-pending Level 3
             expect(state.pendingSparePartsShipLevel).toBe(3)
         })
+
+        it('does not offer the kept Power again while its Ship is parked', () => {
+            const state = createTestGameState()
+            const pink = state.getCorporation(CorporationId.PinkInc)
+            pink.powers = [{ id: CorporatePowerId.SpareParts }]
+            pink.deliveredShipLevels = [2, 3]
+            state.sparePartsParkedCorporationId = CorporationId.PinkInc
+            state.sparePartsParkedShipLevel = 1
+
+            applyScrappingEvent(state, 2)
+
+            expect(state.pendingSparePartsCorporationId).toBeUndefined()
+            expect(pink.deliveredShipLevels).toEqual([3])
+            expect(pink.cargo).toBe(4)
+            expect(state.sparePartsParkedShipLevel).toBe(1)
+        })
     })
 })

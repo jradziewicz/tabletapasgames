@@ -404,12 +404,16 @@ describe('PayDividendsStateHandler', () => {
     })
 
     describe('Spare Parts (parked Ship)', () => {
-        it('counts a parked Ship toward this payout, then Scraps it and reduces CARGO', () => {
+        it('counts a parked Ship toward this payout, then Scraps it, reduces CARGO and discards the Power', () => {
             const state = createTestState()
             const corporation = state.getCorporation(CorporationId.PinkInc)
             corporation.issueShareToPlayer('p1', 0)
             corporation.cargoBoostCubesOnCharter = 4
 
+            corporation.powers = [
+                { id: CorporatePowerId.SpareParts },
+                { id: CorporatePowerId.OreRefinement }
+            ]
             state.sparePartsParkedCorporationId = CorporationId.PinkInc
             state.sparePartsParkedShipLevel = 2
             state.recomputeCargo()
@@ -422,6 +426,7 @@ describe('PayDividendsStateHandler', () => {
             const action = runPayDividends(state, handler)
 
             expect(corporation.cargo).toBe(4)
+            expect(corporation.powers).toEqual([{ id: CorporatePowerId.OreRefinement }])
             expect(state.sparePartsParkedCorporationId).toBeUndefined()
             expect(state.sparePartsParkedShipLevel).toBeUndefined()
             expect(action.payoutPerShare).toBe(expectedPayout)
@@ -433,6 +438,8 @@ describe('PayDividendsStateHandler', () => {
             corporation.issueShareToPlayer('p1', 0)
             corporation.cargo = 6
 
+            const holder = state.getCorporation(CorporationId.FrostFederated)
+            holder.powers = [{ id: CorporatePowerId.SpareParts }]
             state.sparePartsParkedCorporationId = CorporationId.FrostFederated
             state.sparePartsParkedShipLevel = 2
 
@@ -440,6 +447,7 @@ describe('PayDividendsStateHandler', () => {
             runPayDividends(state, handler)
 
             expect(corporation.cargo).toBe(6)
+            expect(holder.hasActivePower(CorporatePowerId.SpareParts)).toBe(true)
             expect(state.sparePartsParkedCorporationId).toBe(CorporationId.FrostFederated)
             expect(state.sparePartsParkedShipLevel).toBe(2)
         })

@@ -4,7 +4,6 @@ import { GameAction, HydratableAction, MachineContext, assertExists } from '@tab
 import { HydratedStellarVenturesGameState } from '../model/gameState.js'
 import { ActionType } from '../definition/actions.js'
 import { MachineState } from '../definition/states.js'
-import { CorporatePowerId } from '../model/corporation.js'
 
 export type SpareParts = Type.Static<typeof SpareParts>
 export const SpareParts = Type.Evaluate(
@@ -31,11 +30,9 @@ export function isSpareParts(action?: GameAction): action is SpareParts {
  * pulls one qualifying Delivered Ship off this Corporation's Charter without yet reducing CARGO -
  * state.pendingSparePartsCorporationId / pendingSparePartsShipLevel name it.
  *
- * Using the Power moves that Ship onto the Spare Parts tile (state.sparePartsParkedCorporationId /
- * sparePartsParkedShipLevel) instead of scrapping it for good right now, and - being One-Time -
- * discards the Power from the Charter. actions/payDividends.ts is what finally scraps the parked
- * Ship for real (reducing CARGO then), exactly one Dividend payment later. See
- * actions/declineSpareParts.ts for the alternative.
+ * Using the Power moves that Ship onto the Spare Parts tile. The tile stays on the Charter with
+ * its Ship until this Corporation's next Dividend payment, which discards both - see
+ * actions/payDividends.ts. See actions/declineSpareParts.ts for the alternative.
  */
 export class HydratedSpareParts extends HydratableAction<typeof SpareParts> implements SpareParts {
     declare type: ActionType.SpareParts
@@ -53,16 +50,12 @@ export class HydratedSpareParts extends HydratableAction<typeof SpareParts> impl
 
         const corporationId = state.pendingSparePartsCorporationId
         assertExists(corporationId, 'A Corporation should be pending Spare Parts')
-        const corporation = state.getCorporation(corporationId)
 
         state.sparePartsParkedCorporationId = corporationId
         state.sparePartsParkedShipLevel = state.pendingSparePartsShipLevel
         state.pendingSparePartsCorporationId = undefined
         state.pendingSparePartsShipLevel = undefined
 
-        corporation.powers = corporation.powers.filter(
-            (power) => power.id !== CorporatePowerId.SpareParts
-        )
         // The parked Ship still counts toward CARGO until its delayed Scrap.
         state.recomputeCargo()
     }

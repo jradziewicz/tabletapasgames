@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { CorporationId } from '@tabletop/stellar-ventures'
+    import { CorporatePowerId, CorporationId } from '@tabletop/stellar-ventures'
     import { getGameSession } from '$lib/model/sessionContext.svelte.js'
     import CorporationCharter from './CorporationCharter.svelte'
     import {
@@ -8,6 +8,7 @@
         POWER_CARD_ASPECT,
         type PowerCardSide
     } from '$lib/utils/corporatePowerImages.js'
+    import { ShipLevelIcons } from '$lib/utils/shipDisplay.js'
     import { CorporatePowerDisplayNames } from '$lib/utils/corporatePowerDisplay.js'
     import {
         CHARTER_EDGE_TOP_PCT,
@@ -54,6 +55,12 @@
         sideById = { ...sideById, [powerId]: sideFor(powerId) === 'front' ? 'back' : 'front' }
     }
 
+    const sparePartsShipLevel = $derived(
+        gameSession.gameState.sparePartsParkedCorporationId === corporationId
+            ? gameSession.gameState.sparePartsParkedShipLevel
+            : undefined
+    )
+
     const activePowerCards = $derived(
         (corporation?.powers ?? [])
             .map((power) => ({
@@ -91,6 +98,23 @@
     )
 </script>
 
+{#snippet powerCard(power: { id: string; image: string })}
+    <img
+        src={power.image}
+        alt={CorporatePowerDisplayNames[power.id] ?? power.id}
+        class="block h-full w-full"
+    />
+    {#if power.id === CorporatePowerId.SpareParts && sparePartsShipLevel !== undefined && sideFor(power.id) === 'front'}
+        <!-- Fills the dashed Ship outline printed on the tile's front. -->
+        <img
+            src={ShipLevelIcons[sparePartsShipLevel]}
+            alt="Level {sparePartsShipLevel} Ship on Spare Parts"
+            class="pointer-events-none absolute w-auto max-w-none"
+            style="left: 42.7%; top: 21%; height: 58%; transform: translateX(-50%);"
+        />
+    {/if}
+{/snippet}
+
 <CorporationCharter {corporationId} {queuedLevels} {onSelectDeliveredShip} />
 
 {#each activePowerRows as row, rowIndex (rowIndex)}
@@ -104,22 +128,14 @@
                 style="left: {slot.left}%; width: {slot.width}%; top: {CHARTER_EDGE_TOP_PCT + rowIndex * CHARTER_NOTCH_CARD_HEIGHT_PCT_OF_CHARTER}%; aspect-ratio: {POWER_CARD_ASPECT};"
                 aria-label="Flip {CorporatePowerDisplayNames[power.id] ?? power.id}"
             >
-                <img
-                    src={power.image}
-                    alt={CorporatePowerDisplayNames[power.id] ?? power.id}
-                    class="block h-full w-full"
-                />
+                {@render powerCard(power)}
             </button>
         {:else}
             <div
                 class="pointer-events-none absolute"
                 style="left: {slot.left}%; width: {slot.width}%; top: {CHARTER_EDGE_TOP_PCT + rowIndex * CHARTER_NOTCH_CARD_HEIGHT_PCT_OF_CHARTER}%; aspect-ratio: {POWER_CARD_ASPECT};"
             >
-                <img
-                    src={power.image}
-                    alt={CorporatePowerDisplayNames[power.id] ?? power.id}
-                    class="block h-full w-full"
-                />
+                {@render powerCard(power)}
             </div>
         {/if}
     {/each}

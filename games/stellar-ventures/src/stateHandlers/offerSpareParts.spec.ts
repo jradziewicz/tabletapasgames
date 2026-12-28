@@ -103,7 +103,7 @@ describe('OfferSparePartsStateHandler', () => {
         expect(handler.validActionsForPlayer('p2', context)).toEqual([])
     })
 
-    it('using Spare Parts parks the Ship, discards the One-Time Power, and resumes at the stored state', () => {
+    it('using Spare Parts parks the Ship, keeps the Power on the Charter, and resumes at the stored state', () => {
         const state = createTestState()
         const handler = setUpPendingOffer(state, 'p1', MachineState.OrderShips)
         const corporation = state.getCorporation(CorporationId.PinkInc)
@@ -122,7 +122,7 @@ describe('OfferSparePartsStateHandler', () => {
         expect(state.sparePartsParkedCorporationId).toBe(CorporationId.PinkInc)
         expect(state.sparePartsParkedShipLevel).toBe(2)
         expect(corporation.cargo).toBe(5) // CARGO reduction still delayed
-        expect(corporation.hasActivePower(CorporatePowerId.SpareParts)).toBe(false)
+        expect(corporation.hasActivePower(CorporatePowerId.SpareParts)).toBe(true)
 
         expect(state.pendingSparePartsCorporationId).toBeUndefined()
         expect(state.pendingSparePartsShipLevel).toBeUndefined()
