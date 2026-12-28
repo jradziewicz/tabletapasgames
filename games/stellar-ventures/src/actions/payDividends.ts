@@ -45,12 +45,9 @@ export function isPayDividends(action?: GameAction): action is PayDividends {
  * this one Pay Dividends instance. See operations/dividends.ts for the full payout table,
  * transcribed from the game board.
  *
- * Also finally resolves a Ship parked on the Spare Parts tile, if this is that Corporation's turn
- * to Pay Dividends (state.sparePartsParkedCorporationId / sparePartsParkedShipLevel - see
- * actions/spareParts.ts): "delaying its Scrap (and the CARGO reduction) by one Dividend payment"
- * means the parked Ship survives exactly until this moment, then is Scrapped for real - its CARGO
- * reduction applied before this payout is even calculated, so this (delayed) payment already
- * reflects the loss.
+ * A Ship parked on the Spare Parts tile still counts toward CARGO for this payment, then is
+ * Scrapped: "After the next dividend payment discard this power, scrap the ship and reduce the
+ * CARGO accordingly" (rulebook, Corporate Power Glossary, page 29).
  */
 export class HydratedPayDividends
     extends HydratableAction<typeof PayDividends>
@@ -69,12 +66,6 @@ export class HydratedPayDividends
 
         const corporation = state.getCorporation(corporationId)
 
-        if (state.sparePartsParkedCorporationId === corporationId) {
-            state.sparePartsParkedCorporationId = undefined
-            state.sparePartsParkedShipLevel = undefined
-            state.recomputeCargo()
-        }
-
         const cargoSourceId = state.payDividendsCopyCargoFromCorporationId
         const cargo = cargoSourceId ? state.getCorporation(cargoSourceId).cargo : corporation.cargo
 
@@ -91,6 +82,12 @@ export class HydratedPayDividends
                 state.getPlayerState(share.owner.playerId).addFrozenFunds(payoutPerShare)
                 corporation.addDividendReceived(share.owner.playerId, payoutPerShare)
             }
+        }
+
+        if (state.sparePartsParkedCorporationId === corporationId) {
+            state.sparePartsParkedCorporationId = undefined
+            state.sparePartsParkedShipLevel = undefined
+            state.recomputeCargo()
         }
 
         state.payDividendsCopyCargoFromCorporationId = undefined

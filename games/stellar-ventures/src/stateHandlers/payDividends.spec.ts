@@ -404,7 +404,7 @@ describe('PayDividendsStateHandler', () => {
     })
 
     describe('Spare Parts (parked Ship)', () => {
-        it('finally Scraps a parked Ship for this Corporation, reducing CARGO before the payout is calculated', () => {
+        it('counts a parked Ship toward this payout, then Scraps it and reduces CARGO', () => {
             const state = createTestState()
             const corporation = state.getCorporation(CorporationId.PinkInc)
             corporation.issueShareToPlayer('p1', 0)
@@ -412,10 +412,12 @@ describe('PayDividendsStateHandler', () => {
 
             state.sparePartsParkedCorporationId = CorporationId.PinkInc
             state.sparePartsParkedShipLevel = 2
+            state.recomputeCargo()
+            expect(corporation.cargo).toBe(6)
 
+            state.board.miningCapacityForCorporation = () => 30
             const handler = new PayDividendsStateHandler()
-            const miningCapacity = effectiveMiningCapacityForCorporation(state, CorporationId.PinkInc)
-            const expectedPayout = dividendPayoutPerShare(4, miningCapacity, corporation.status)
+            const expectedPayout = dividendPayoutPerShare(6, 30, corporation.status)
 
             const action = runPayDividends(state, handler)
 
